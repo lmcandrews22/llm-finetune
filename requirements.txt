@@ -1,0 +1,12 @@
+# Local (laptop) tools: data building + Claude API labeling
+anthropic>=0.40
+python-dotenv>=1.0
+jsonschema>=4.0
+
+# GPU-only (installed on the rented GPU / Colab, not your Mac):
+# unsloth
+# trl
+# transformers
+# datasets
+# peft
+# bitsandbytes

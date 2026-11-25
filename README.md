@@ -41,5 +41,9 @@ No real patient data is used anywhere in this project.
 7. Export GGUF, run locally with Ollama
 8. Write up results, cost, how to reproduce
 
+## Later (roadmap)
+- **Qwen vs. Llama:** after Qwen is done end to end, train Llama 3.1 8B (Meta) on the
+  same train split and score it on the same test set. Compare before/after for both.
+
 ## Results
 _TBD_

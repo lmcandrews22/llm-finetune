@@ -3,8 +3,22 @@
 Fine-tune a small open-source LLM (Qwen2.5-7B-Instruct) with QLoRA on one
 narrow task, and prove it beats the base model on a held-out test set.
 
-## Task
-_TBD — input/output to be decided._
+## Task: clinical trial screening (fake data only)
+
+The model reads a short **fake** patient note plus **one** eligibility rule
+for a clinical trial, and decides if the patient meets it.
+
+- **Input:** a rule (e.g. "Does not currently smoke") + a patient note
+- **Output:** strict JSON
+  `{"answer": "yes" | "no", "evidence": "<exact sentence copied from the note>"}`
+
+Example: note "62-year-old male. Diagnosed with Type 2 diabetes in 2022.
+Non-smoker." + rule "Does not currently smoke" -> `{"answer": "yes", "evidence": "Non-smoker."}`
+
+**Scored on:** valid-JSON rate, yes/no accuracy, and evidence-is-real rate
+(the quoted sentence actually appears in the note).
+
+No real patient data is used anywhere in this project.
 
 ## Layout
 - `data/gold/`  hand-written gold examples (~30)

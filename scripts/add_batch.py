@@ -37,7 +37,8 @@ def main(batch_path, target_path):
     seen = existing_keys()
     added, junk, invalid, dupes = [], 0, 0, 0
     for line in src:
-        line = line.strip()
+        # strip whitespace, stray trailing backslashes/commas from copy-paste
+        line = line.strip().rstrip("\\,").strip()
         if not line:
             continue
         try:

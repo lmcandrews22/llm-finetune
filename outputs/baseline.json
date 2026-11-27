@@ -1,0 +1,145 @@
+{
+  "model": "qwen2.5:7b-instruct",
+  "questions": 144,
+  "valid_json_pct": 100.0,
+  "right_answer_pct": 81.2,
+  "real_evidence_pct": 97.2,
+  "exact_evidence_pct": 65.3,
+  "mistakes": [
+    {
+      "rule": "Has been pregnant 3 or more times",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"G4P2022\"}"
+    },
+    {
+      "rule": "Age 18 to 65 inclusive",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Pt is a 65 y/o M presenting with R knee pain x3 months. He turns 66 next month\"}"
+    },
+    {
+      "rule": "Systolic blood pressure below 120",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Repeat BP after 10 minutes of seated rest was 118/76 and was recorded as the visit BP.\"}"
+    },
+    {
+      "rule": "Age 40-75",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Patient is a 75-year-old woman\"}"
+    },
+    {
+      "rule": "Mean arterial pressure at least 65 mmHg",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Most recent BP at 0600 is 90/54.\"}"
+    },
+    {
+      "rule": "Patient has a BMI below 30 kg/m\u00b2.",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"BMI calculated at 29.7 kg/m\u00b2.\"}"
+    },
+    {
+      "rule": "Has a history of smoking at least 10 pack-years",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"She smoked one pack per day for 15 years before quitting in 2009.\"}"
+    },
+    {
+      "rule": "BMI between 25 and 40",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"BMI 33.2\"}"
+    },
+    {
+      "rule": "Resting systolic blood pressure at least 100 mmHg",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"His resting systolic blood pressure is 118 mmHg.\"}"
+    },
+    {
+      "rule": "Systolic blood pressure at least 90",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"BP 90/58 this morning off pressors.\"}"
+    },
+    {
+      "rule": "Has a first-degree relative with colon cancer",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"maternal uncle w/ colon cancer at 62\"}"
+    },
+    {
+      "rule": "Pregnant with gestational age under 12 weeks",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"29 y/o G2P1 at 11w2d by CRL on today's US. LMP dating was 12w4d but US dating was used because of the discrepancy.\"}"
+    },
+    {
+      "rule": "Systolic blood pressure below 140",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"BP 136/92 today.\"}"
+    },
+    {
+      "rule": "Has had gestational hypertension",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"BP rose to 146/94 at 36 weeks with normal urine protein and labs, felt to be pregnancy-induced HTN without preeclampsia, and she was induced at 37 weeks.\"}"
+    },
+    {
+      "rule": "Prostate cancer Gleason score of 7 or higher",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Gleason 3+4 in 3 of 14 cores, Grade Group 2\"}"
+    },
+    {
+      "rule": "Age 40-75",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"39 y/o\"}"
+    },
+    {
+      "rule": "Patient's diastolic blood pressure is below 90 mmHg.",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"BP today is 146/88 mmHg after resting for five minutes. Previous reading at urgent care was 132/94 mmHg.\"}"
+    },
+    {
+      "rule": "Has a smoking history of at least 10 pack-years",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Went through 2 packs a day for 5 years in his early 20s before quitting. Vapes nicotine now.\"}"
+    },
+    {
+      "rule": "Age 65 or younger",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Patient is a 65-year-old male\"}"
+    },
+    {
+      "rule": "Currently taking a smoking cessation medication",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"Varenicline Rx sent today; he plans to start it next Monday and set a quit date 1 week later.\"}"
+    },
+    {
+      "rule": "Has a first-degree relative with breast cancer",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Her sister was dx with breast cancer at 42 and is BRCA negative.\"}"
+    },
+    {
+      "rule": "BMI below 18.5",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Wt 52 kg and ht 170 cm today.\"}"
+    },
+    {
+      "rule": "Younger than 6 months",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"6 mo old M here for well visit\"}"
+    },
+    {
+      "rule": "Diastolic blood pressure below 90",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Clinic BP 142/88 today.\"}"
+    },
+    {
+      "rule": "Quit smoking within the past 15 years",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"He quit cigarettes 18 years ago after his first grandchild was born.\"}"
+    },
+    {
+      "rule": "Does not currently smoke",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Former smoker, quit in 2015.\"}"
+    },
+    {
+      "rule": "INR between 2.0 and 3.0 inclusive",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Fingerstick INR today 2.0. No bleeding or missed doses.\"}"
+    }
+  ]
+}

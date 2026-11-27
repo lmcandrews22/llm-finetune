@@ -35,7 +35,7 @@ No real patient data is used anywhere in this project.
 1. Scaffold repo ✅
 2. Build examples ✅ 792 total (30 hand-written gold + ChatGPT + Claude chat), every answer hand-reviewed, ~50/50 yes/no
 3. Split ✅ 568 train / 80 val / 144 test. Similar rules stay in one pile; gold goes to test; test is never trained on
-4. Baseline: untuned model on test set → `outputs/baseline.json`
+4. Baseline ✅ untuned Qwen2.5-7B-Instruct (Ollama, 4-bit, temp 0) on the 144-question test → `outputs/baseline.json`
 5. QLoRA train (dry run on Qwen2.5-0.5B first) on a single 24GB GPU
 6. Evaluate tuned model, before/after table
 7. Export GGUF, run locally with Ollama
@@ -46,4 +46,14 @@ No real patient data is used anywhere in this project.
   same train split and score it on the same test set. Compare before/after for both.
 
 ## Results
-_TBD_
+| Model | Valid JSON | Right answer | Real evidence | Exact evidence |
+|---|---|---|---|---|
+| Qwen2.5-7B-Instruct, untuned (baseline) | 100.0% | 81.2% | 97.2% | 65.3% |
+| Qwen2.5-7B-Instruct, fine-tuned | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+Baseline mistakes (27/144) are mostly numbers and boundaries: "inclusive" ranges,
+age exactly 65, BP exactly 90, BMI/MAP/pack-year math, and 22 of the 27 are saying
+"no" when the answer is "yes".
+
+Reproduce: `python3 scripts/run_exam.py qwen2.5:7b-instruct outputs/baseline_replies.jsonl`
+then `python3 scripts/score.py outputs/baseline_replies.jsonl outputs/baseline.json`

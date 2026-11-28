@@ -50,7 +50,8 @@ No real patient data is used anywhere in this project.
 ## Later (roadmap)
 - **Qwen vs. Llama (prepped, not started):** train Llama 3.1 8B (Meta) on the same train split
   with the same settings, score it on the same test set, compare before/after for both.
-  1. Baseline: `ollama pull llama3.1:8b` (~4.9 GB), then
+  1. Baseline ✅ 2026-11-28 → `outputs/llama/baseline.json` (82.6% right, but only 37.5% exact evidence:
+     it usually quotes a fragment of the sentence instead of the whole thing). Command: `ollama pull llama3.1:8b` (~4.9 GB), then
      `python3 scripts/run_exam.py llama3.1:8b outputs/llama/baseline_replies.jsonl` and score.py
   2. Train on Lambda with `notebooks/llama/train_llama.ipynb` (copy of the Qwen notebook: Llama model
      name + Llama's chat markers; outputs `llama8b_tuned` GGUF, ~4.9 GB)
@@ -61,6 +62,7 @@ No real patient data is used anywhere in this project.
 |---|---|---|---|---|
 | Qwen2.5-7B-Instruct, untuned (baseline) | 100.0% | 81.2% | 97.2% | 65.3% |
 | Qwen2.5-7B-Instruct, fine-tuned (QLoRA) | 100.0% | **89.6%** | **100.0%** | **98.6%** |
+| Llama 3.1 8B Instruct, untuned (baseline) | 100.0% | 82.6% | 97.2% | 37.5% |
 
 Baseline mistakes (27/144) are mostly numbers and boundaries: "inclusive" ranges,
 age exactly 65, BP exactly 90, BMI/MAP/pack-year math, and 22 of the 27 are saying

@@ -1,0 +1,135 @@
+{
+  "model": "llama3.1:8b",
+  "questions": 144,
+  "valid_json_pct": 100.0,
+  "right_answer_pct": 82.6,
+  "real_evidence_pct": 97.2,
+  "exact_evidence_pct": 37.5,
+  "mistakes": [
+    {
+      "rule": "Not currently taking insulin",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Takes metformin and glipizide; has never used insulin\"\n}"
+    },
+    {
+      "rule": "Age 18 to 65 inclusive",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"He turns 66 next month\"\n}"
+    },
+    {
+      "rule": "Mean arterial pressure at least 65 mmHg",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Most recent BP at 0600 is 90/54.\"\n}"
+    },
+    {
+      "rule": "Patient has a BMI below 30 kg/m\u00b2.",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"BMI calculated at 29.7 kg/m\u00b2\"\n}"
+    },
+    {
+      "rule": "Age 12 or younger",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"A 12-year-old boy\"\n}"
+    },
+    {
+      "rule": "Pregnant with gestational age under 12 weeks",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"11w2d\"\n}"
+    },
+    {
+      "rule": "BMI at least 35",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Wt 100 kg, ht 168 cm today\"\n}"
+    },
+    {
+      "rule": "Diastolic blood pressure of 90 or higher",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Manual repeat by MD 5 min later with proper cuff size was 134/92\"\n}"
+    },
+    {
+      "rule": "Systolic blood pressure below 140",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"BP 136/92 today\"\n}"
+    },
+    {
+      "rule": "Has had gestational hypertension",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"felt to be pregnancy-induced HTN without preeclampsia\"\n}"
+    },
+    {
+      "rule": "Prostate cancer Gleason score of 7 or higher",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Gleason 3+4 in 3 of 14 cores, Grade Group 2\"\n}"
+    },
+    {
+      "rule": "No known allergy to penicillin",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"No known drug allergies\"\n}"
+    },
+    {
+      "rule": "Age between 50 and 75 inclusive",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Her husband is 76 and had polyps removed last year.\"\n}"
+    },
+    {
+      "rule": "Has at least a 40 pack-year smoking history",
+      "correct": "no",
+      "reply": "{\n  \"answer\": \"yes\",\n  \"evidence\": \"Went through a pack a day from age 18 until he quit at 56\"\n}"
+    },
+    {
+      "rule": "Patient's diastolic blood pressure is below 90 mmHg.",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"BP today is 146/88 mmHg\"\n}"
+    },
+    {
+      "rule": "Has a smoking history of at least 10 pack-years",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Went through 2 packs a day for 5 years in his early 20s before quitting.\"\n}"
+    },
+    {
+      "rule": "Currently uses smokeless tobacco",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"He quit cigarettes in 2018.\"\n}"
+    },
+    {
+      "rule": "Age 65 or younger",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Patient is a 65-year-old male\"\n}"
+    },
+    {
+      "rule": "Taking insulin",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Uses glargine 22 units qHS plus lispro per sliding scale with meals.\"\n}"
+    },
+    {
+      "rule": "Has a first-degree relative with breast cancer",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Her sister was dx with breast cancer at 42 and is BRCA negative.\"\n}"
+    },
+    {
+      "rule": "BMI below 18.5",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Wt 52 kg and ht 170 cm today\"\n}"
+    },
+    {
+      "rule": "Diastolic blood pressure below 90",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Clinic BP 142/88 today\"\n}"
+    },
+    {
+      "rule": "Does not currently smoke",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Former smoker\"\n}"
+    },
+    {
+      "rule": "Has had a heart attack",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Hx STEMI 2022 treated with PCI to LAD\"\n}"
+    },
+    {
+      "rule": "Age 18 or older",
+      "correct": "yes",
+      "reply": "{\n  \"answer\": \"no\",\n  \"evidence\": \"Patient is a 45-year-old female\"\n}"
+    }
+  ]
+}

@@ -36,10 +36,12 @@ No real patient data is used anywhere in this project.
 2. Build examples ✅ 792 total (30 hand-written gold + ChatGPT + Claude chat), every answer hand-reviewed, ~50/50 yes/no
 3. Split ✅ 568 train / 80 val / 144 test. Similar rules stay in one pile; gold goes to test; test is never trained on
 4. Baseline ✅ untuned Qwen2.5-7B-Instruct (Ollama, 4-bit, temp 0) on the 144-question test → `outputs/baseline.json`
-5. QLoRA train (dry run on Qwen2.5-0.5B first) on a single 24GB GPU
-6. Evaluate tuned model, before/after table
-7. Export GGUF, run locally with Ollama
-8. Write up results, cost, how to reproduce
+5. Dry run ✅ Qwen2.5-0.5B on free Colab T4 (`notebooks/dry_run.ipynb`), 60 steps, ~1.5 min.
+   Loss 0.11 → 0.05 (val 0.086 → 0.055), 2/3 val answers fully right, adapter 34 MB
+6. QLoRA train Qwen2.5-7B for real
+7. Evaluate tuned model, before/after table
+8. Export GGUF, run locally with Ollama
+9. Write up results, cost, how to reproduce
 
 ## Later (roadmap)
 - **Qwen vs. Llama:** after Qwen is done end to end, train Llama 3.1 8B (Meta) on the

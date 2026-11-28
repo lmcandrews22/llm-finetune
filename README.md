@@ -29,28 +29,30 @@ No real patient data is used anywhere in this project.
   - `validate.py`   check a file (fields, evidence really in the note, yes/no balance)
   - `split.py`      group similar rules, then deal whole groups into train/val/test
   - `common.py`     shared prompt and helpers
-- `outputs/`    baseline.json, eval results, adapters, GGUF
+- `notebooks/`  `dry_run.ipynb`, `qwen/train_7b.ipynb`, `llama/train_llama.ipynb`
+- `outputs/qwen/`, `outputs/llama/`  each model's exam replies, scores, Modelfile, GGUF, spreadsheet
+  (data and scripts are shared, so both models get the exact same questions and scoring)
 
 ## Plan
 1. Scaffold repo ✅
 2. Build examples ✅ 792 total (30 hand-written gold + ChatGPT + Claude chat), every answer hand-reviewed, ~50/50 yes/no
 3. Split ✅ 568 train / 80 val / 144 test. Similar rules stay in one pile; gold goes to test; test is never trained on
-4. Baseline ✅ untuned Qwen2.5-7B-Instruct (Ollama, 4-bit, temp 0) on the 144-question test → `outputs/baseline.json`
+4. Baseline ✅ untuned Qwen2.5-7B-Instruct (Ollama, 4-bit, temp 0) on the 144-question test → `outputs/qwen/baseline.json`
 5. Dry run ✅ Qwen2.5-0.5B on free Colab T4 (`notebooks/dry_run.ipynb`), 60 steps, ~1.5 min.
    Loss 0.11 → 0.05 (val 0.086 → 0.055), 2/3 val answers fully right, adapter 34 MB
-6. Real run ✅ Qwen2.5-7B QLoRA on 1x RTX A6000 (Lambda, $1.09/hr) via `notebooks/train_7b.ipynb`.
+6. Real run ✅ Qwen2.5-7B QLoRA on 1x RTX A6000 (Lambda, $1.09/hr) via `notebooks/qwen/train_7b.ipynb`.
    2 epochs (222 packed steps) in ~2 min. Val loss best at step 100 (0.0055), flat after (mild overfit; 1 epoch likely enough).
    Practice quiz on val: 98.8% JSON / 97.5% right / 80% exact evidence
 7. Evaluate ✅ same 144-question test, same Ollama settings (4-bit, temp 0)
-8. Export GGUF ✅ `outputs/qwen7b_tuned.Q4_K_M.gguf` (not in git), Ollama name `qwen-tuned`
+8. Export GGUF ✅ `outputs/qwen/qwen7b_tuned.Q4_K_M.gguf` (not in git), Ollama name `qwen-tuned`
 9. Write-up ✅ [full write-up](https://claude.ai/artifact/SVJjUo6HaTRmVK9FrEHff3)
 
 ## Later (roadmap)
 - **Qwen vs. Llama (prepped, not started):** train Llama 3.1 8B (Meta) on the same train split
   with the same settings, score it on the same test set, compare before/after for both.
   1. Baseline: `ollama pull llama3.1:8b` (~4.9 GB), then
-     `python3 scripts/run_exam.py llama3.1:8b outputs/llama_baseline_replies.jsonl` and score.py
-  2. Train on Lambda with `notebooks/train_llama.ipynb` (copy of the Qwen notebook: Llama model
+     `python3 scripts/run_exam.py llama3.1:8b outputs/llama/baseline_replies.jsonl` and score.py
+  2. Train on Lambda with `notebooks/llama/train_llama.ipynb` (copy of the Qwen notebook: Llama model
      name + Llama's chat markers; outputs `llama8b_tuned` GGUF, ~4.9 GB)
   3. Same Ollama exam on the tuned model (check its Modelfile matches the baseline settings first)
 
@@ -70,13 +72,13 @@ What's left is mostly number reasoning: pack-year math, mean arterial pressure, 
 boundaries, G4P2022 notation, and maternal uncle vs. first-degree relative. Both "broke" cases are pack-year math.
 Val (97.5%) scored higher than test (89.6%) because the test pile holds the hand-written gold edge cases.
 
-Side by side, every test question: [`outputs/side_by_side.xlsx`](outputs/side_by_side.xlsx)
+Side by side, every test question: [`outputs/qwen/side_by_side.xlsx`](outputs/qwen/side_by_side.xlsx)
 (Summary tab: scores + by category; Questions tab: plain vs. tuned right/wrong per question, filterable).
 Rebuild it with `python3 scripts/make_spreadsheet.py`.
 
 Lambda setup note: after `pip install unsloth`, also run
 `pip install --upgrade "torchvision>=0.29.0" torchaudio "numpy>=2" pandas scipy scikit-learn pyarrow`, then restart the kernel.
 
-Reproduce: `python3 scripts/run_exam.py qwen2.5:7b-instruct outputs/baseline_replies.jsonl`
-then `python3 scripts/score.py outputs/baseline_replies.jsonl outputs/baseline.json`
-(tuned: `ollama create qwen-tuned -f outputs/Modelfile`, then the same two commands with `qwen-tuned` / `tuned_*`)
+Reproduce: `python3 scripts/run_exam.py qwen2.5:7b-instruct outputs/qwen/baseline_replies.jsonl`
+then `python3 scripts/score.py outputs/qwen/baseline_replies.jsonl outputs/qwen/baseline.json`
+(tuned: `ollama create qwen-tuned -f outputs/qwen/Modelfile`, then the same two commands with `qwen-tuned` / `tuned_*`)

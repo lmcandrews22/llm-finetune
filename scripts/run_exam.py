@@ -5,8 +5,8 @@ Temperature is 0, so the same question always gets the same answer (fair to comp
 We do NOT force JSON mode: following the format is part of what we are testing.
 
 Usage:
-  python3 scripts/run_exam.py qwen2.5:7b-instruct outputs/baseline_replies.jsonl
-  python3 scripts/run_exam.py qwen2.5:7b-instruct outputs/test5.jsonl --limit 5
+  python3 scripts/run_exam.py qwen2.5:7b-instruct outputs/qwen/baseline_replies.jsonl
+  python3 scripts/run_exam.py qwen2.5:7b-instruct outputs/qwen/test5.jsonl --limit 5
 """
 import json
 import sys

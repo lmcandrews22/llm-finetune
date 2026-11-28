@@ -9,7 +9,7 @@
 For scores 2 and 3 we still read the answer if the JSON was wrapped in extra text
 or ```code fences```, so a formatting slip doesn't hide whether it got it right.
 
-Usage: python3 scripts/score.py outputs/baseline_replies.jsonl outputs/baseline.json
+Usage: python3 scripts/score.py outputs/qwen/baseline_replies.jsonl outputs/qwen/baseline.json
 """
 import json
 import re

@@ -1,4 +1,4 @@
-"""Build outputs/side_by_side.xlsx: every test question, did plain Qwen and tuned Qwen get it right?
+"""Build outputs/qwen/side_by_side.xlsx: every test question, did plain Qwen and tuned Qwen get it right?
 
 Reads the two saved exam files (same 144 questions, same order).
 Sheet "Summary": overall scores and a by-category table (all Excel formulas).
@@ -16,9 +16,9 @@ from common import load_jsonl
 from score import parse_lenient
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = ROOT / "outputs/baseline_replies.jsonl"
-TUNED = ROOT / "outputs/tuned_replies.jsonl"
-OUT = ROOT / "outputs/side_by_side.xlsx"
+BASE = ROOT / "outputs/qwen/baseline_replies.jsonl"
+TUNED = ROOT / "outputs/qwen/tuned_replies.jsonl"
+OUT = ROOT / "outputs/qwen/side_by_side.xlsx"
 
 # First match wins, so the order matters ("gestational hypertension" is pregnancy, "BMI for age" is BMI).
 CATEGORIES = [

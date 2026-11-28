@@ -38,9 +38,11 @@ No real patient data is used anywhere in this project.
 4. Baseline ✅ untuned Qwen2.5-7B-Instruct (Ollama, 4-bit, temp 0) on the 144-question test → `outputs/baseline.json`
 5. Dry run ✅ Qwen2.5-0.5B on free Colab T4 (`notebooks/dry_run.ipynb`), 60 steps, ~1.5 min.
    Loss 0.11 → 0.05 (val 0.086 → 0.055), 2/3 val answers fully right, adapter 34 MB
-6. QLoRA train Qwen2.5-7B for real
-7. Evaluate tuned model, before/after table
-8. Export GGUF, run locally with Ollama
+6. Real run ✅ Qwen2.5-7B QLoRA on 1x RTX A6000 (Lambda, $1.09/hr) via `notebooks/train_7b.ipynb`.
+   2 epochs (222 packed steps) in ~2 min. Val loss best at step 100 (0.0055), flat after (mild overfit; 1 epoch likely enough).
+   Practice quiz on val: 98.8% JSON / 97.5% right / 80% exact evidence
+7. Evaluate ✅ same 144-question test, same Ollama settings (4-bit, temp 0)
+8. Export GGUF ✅ `outputs/qwen7b_tuned.Q4_K_M.gguf` (not in git), Ollama name `qwen-tuned`
 9. Write up results, cost, how to reproduce
 
 ## Later (roadmap)
@@ -51,11 +53,21 @@ No real patient data is used anywhere in this project.
 | Model | Valid JSON | Right answer | Real evidence | Exact evidence |
 |---|---|---|---|---|
 | Qwen2.5-7B-Instruct, untuned (baseline) | 100.0% | 81.2% | 97.2% | 65.3% |
-| Qwen2.5-7B-Instruct, fine-tuned | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+| Qwen2.5-7B-Instruct, fine-tuned (QLoRA) | 100.0% | **89.6%** | **100.0%** | **98.6%** |
 
 Baseline mistakes (27/144) are mostly numbers and boundaries: "inclusive" ranges,
 age exactly 65, BP exactly 90, BMI/MAP/pack-year math, and 22 of the 27 are saying
 "no" when the answer is "yes".
 
+Fine-tuned vs. baseline, question by question: **fixed 14, broke 2, still wrong 13** (15/144 wrong).
+The big win is evidence: it now quotes the exact sentence almost every time (65% → 99%).
+What's left is mostly number reasoning: pack-year math, mean arterial pressure, "at least"/"inclusive"
+boundaries, G4P2022 notation, and maternal uncle vs. first-degree relative. Both "broke" cases are pack-year math.
+Val (97.5%) scored higher than test (89.6%) because the test pile holds the hand-written gold edge cases.
+
+Lambda setup note: after `pip install unsloth`, also run
+`pip install --upgrade "torchvision>=0.29.0" torchaudio "numpy>=2" pandas scipy scikit-learn pyarrow`, then restart the kernel.
+
 Reproduce: `python3 scripts/run_exam.py qwen2.5:7b-instruct outputs/baseline_replies.jsonl`
 then `python3 scripts/score.py outputs/baseline_replies.jsonl outputs/baseline.json`
+(tuned: `ollama create qwen-tuned -f outputs/Modelfile`, then the same two commands with `qwen-tuned` / `tuned_*`)

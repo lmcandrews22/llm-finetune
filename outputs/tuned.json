@@ -1,0 +1,85 @@
+{
+  "model": "qwen-tuned",
+  "questions": 144,
+  "valid_json_pct": 100.0,
+  "right_answer_pct": 89.6,
+  "real_evidence_pct": 100.0,
+  "exact_evidence_pct": 98.6,
+  "mistakes": [
+    {
+      "rule": "Has at least a 30 pack-year smoking history",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Went through 1.5 packs a day for 22 years and quit 10 years ago.\"}"
+    },
+    {
+      "rule": "Has been pregnant 3 or more times",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"She is G4P2022.\"}"
+    },
+    {
+      "rule": "Age 18 to 65 inclusive",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"He turns 66 next month and plans to retire.\"}"
+    },
+    {
+      "rule": "Mean arterial pressure at least 65 mmHg",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Most recent BP at 0600 is 90/54.\"}"
+    },
+    {
+      "rule": "Resting systolic blood pressure at least 100 mmHg",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"His resting systolic blood pressure is 118 mmHg.\"}"
+    },
+    {
+      "rule": "Systolic blood pressure at least 90",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"BP 90/58 this morning off pressors.\"}"
+    },
+    {
+      "rule": "Has a first-degree relative with colon cancer",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"Family hx: maternal uncle w/ colon cancer at 62; mother w/ breast cancer at 70; father w/ HTN.\"}"
+    },
+    {
+      "rule": "Prostate cancer Gleason score of 7 or higher",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"MRI-targeted biopsy: Gleason 3+4 in 3 of 14 cores, Grade Group 2.\"}"
+    },
+    {
+      "rule": "Age 40-75",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"39 y/o M with low back pain after moving furniture.\"}"
+    },
+    {
+      "rule": "Has at least a 40 pack-year smoking history",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"Went through a pack a day from age 18 until he quit at 56.\"}"
+    },
+    {
+      "rule": "Patient's diastolic blood pressure is below 90 mmHg.",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"BP today is 146/88 mmHg after resting for five minutes.\"}"
+    },
+    {
+      "rule": "Has a smoking history of at least 10 pack-years",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Went through 2 packs a day for 5 years in his early 20s before quitting.\"}"
+    },
+    {
+      "rule": "Age 65 or younger",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Patient is a 65-year-old male with gout.\"}"
+    },
+    {
+      "rule": "Has a first-degree relative with breast cancer",
+      "correct": "yes",
+      "reply": "{\"answer\": \"no\", \"evidence\": \"Her sister was dx with breast cancer at 42 and is BRCA negative.\"}"
+    },
+    {
+      "rule": "Quit smoking within the past 15 years",
+      "correct": "no",
+      "reply": "{\"answer\": \"yes\", \"evidence\": \"He quit cigarettes 18 years ago after his first grandchild was born.\"}"
+    }
+  ]
+}

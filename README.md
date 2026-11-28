@@ -46,8 +46,13 @@ No real patient data is used anywhere in this project.
 9. Write-up ✅ [full write-up](https://claude.ai/artifact/SVJjUo6HaTRmVK9FrEHff3)
 
 ## Later (roadmap)
-- **Qwen vs. Llama:** after Qwen is done end to end, train Llama 3.1 8B (Meta) on the
-  same train split and score it on the same test set. Compare before/after for both.
+- **Qwen vs. Llama (prepped, not started):** train Llama 3.1 8B (Meta) on the same train split
+  with the same settings, score it on the same test set, compare before/after for both.
+  1. Baseline: `ollama pull llama3.1:8b` (~4.9 GB), then
+     `python3 scripts/run_exam.py llama3.1:8b outputs/llama_baseline_replies.jsonl` and score.py
+  2. Train on Lambda with `notebooks/train_llama.ipynb` (copy of the Qwen notebook: Llama model
+     name + Llama's chat markers; outputs `llama8b_tuned` GGUF, ~4.9 GB)
+  3. Same Ollama exam on the tuned model (check its Modelfile matches the baseline settings first)
 
 ## Results
 | Model | Valid JSON | Right answer | Real evidence | Exact evidence |

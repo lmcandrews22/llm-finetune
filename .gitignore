@@ -5,3 +5,4 @@ outputs/*.gguf
 outputs/adapter*/
 outputs/checkpoints/
 *.safetensors
+.DS_Store

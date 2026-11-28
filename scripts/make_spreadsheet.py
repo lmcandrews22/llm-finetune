@@ -1,11 +1,12 @@
-"""Build outputs/qwen/side_by_side.xlsx: every test question, did plain Qwen and tuned Qwen get it right?
+"""Build outputs/<model>/side_by_side.xlsx: every test question, did the plain and tuned model get it right?
 
 Reads the two saved exam files (same 144 questions, same order).
 Sheet "Summary": overall scores and a by-category table (all Excel formulas).
 Sheet "Questions": one row per question, grouped by category, filterable.
 
-Usage: python3 scripts/make_spreadsheet.py
+Usage: python3 scripts/make_spreadsheet.py qwen   (or llama)
 """
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -16,9 +17,11 @@ from common import load_jsonl
 from score import parse_lenient
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = ROOT / "outputs/qwen/baseline_replies.jsonl"
-TUNED = ROOT / "outputs/qwen/tuned_replies.jsonl"
-OUT = ROOT / "outputs/qwen/side_by_side.xlsx"
+MODEL = sys.argv[1] if len(sys.argv) > 1 else "qwen"
+NAME = {"qwen": "Qwen", "llama": "Llama"}[MODEL]
+BASE = ROOT / f"outputs/{MODEL}/baseline_replies.jsonl"
+TUNED = ROOT / f"outputs/{MODEL}/tuned_replies.jsonl"
+OUT = ROOT / f"outputs/{MODEL}/side_by_side.xlsx"
 
 # First match wins, so the order matters ("gestational hypertension" is pregnancy, "BMI for age" is BMI).
 CATEGORIES = [
@@ -91,7 +94,7 @@ def main():
     qs = wb.create_sheet("Questions")
 
     # ---- Questions sheet ----
-    cols = ["Q#", "Category", "Rule", "Correct answer", "Plain Qwen", "Tuned Qwen", "What changed",
+    cols = ["Q#", "Category", "Rule", "Correct answer", f"Plain {NAME}", f"Tuned {NAME}", "What changed",
             "Plain quoted exact sentence", "Tuned quoted exact sentence"]
     header(qs, 1, cols, [6, 22, 52, 10, 12, 12, 14, 14, 14])
     qs.row_dimensions[1].height = 32
@@ -118,13 +121,13 @@ def main():
 
     # ---- Summary sheet ----
     Q = f"Questions!$"
-    summary["A1"] = "Plain Qwen vs. fine-tuned Qwen: 144 test questions"
+    summary["A1"] = f"Plain {NAME} vs. fine-tuned {NAME}: 144 test questions"
     summary["A1"].font = Font(name=FONT, bold=True, size=16)
     summary["A2"] = ("Same questions, same settings (Ollama, 4-bit, temperature 0). Neither model trained on them. "
                      "All patient notes are fake. Every number below is a formula over the Questions sheet.")
     summary["A2"].font = Font(name=FONT, italic=True, color="595959")
 
-    header(summary, 4, ["Score", "Plain Qwen", "Fine-tuned Qwen"])
+    header(summary, 4, ["Score", f"Plain {NAME}", f"Fine-tuned {NAME}"])
     overall = [
         ("Right yes/no answer", f'=COUNTIF({Q}E$2:$E${last},"Right")/COUNTA({Q}E$2:$E${last})',
          f'=COUNTIF({Q}F$2:$F${last},"Right")/COUNTA({Q}F$2:$F${last})'),

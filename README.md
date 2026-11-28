@@ -48,14 +48,14 @@ No real patient data is used anywhere in this project.
 9. Write-up ✅ [full write-up](https://claude.ai/artifact/SVJjUo6HaTRmVK9FrEHff3)
 
 ## Later (roadmap)
-- **Qwen vs. Llama (prepped, not started):** train Llama 3.1 8B (Meta) on the same train split
+- **Qwen vs. Llama ✅ done 2026-11-28 (results above):** train Llama 3.1 8B (Meta) on the same train split
   with the same settings, score it on the same test set, compare before/after for both.
   1. Baseline ✅ 2026-11-28 → `outputs/llama/baseline.json` (82.6% right, but only 37.5% exact evidence:
      it usually quotes a fragment of the sentence instead of the whole thing). Command: `ollama pull llama3.1:8b` (~4.9 GB), then
      `python3 scripts/run_exam.py llama3.1:8b outputs/llama/baseline_replies.jsonl` and score.py
-  2. Train on Lambda with `notebooks/llama/train_llama.ipynb` (copy of the Qwen notebook: Llama model
+  2. Trained ✅ on Lambda with `notebooks/llama/train_llama.ipynb` (copy of the Qwen notebook: Llama model
      name + Llama's chat markers; outputs `llama8b_tuned` GGUF, ~4.9 GB)
-  3. Same Ollama exam on the tuned model (check its Modelfile matches the baseline settings first)
+  3. Final exam ✅ as `llama-tuned` (`ollama create llama-tuned -f outputs/llama/Modelfile`; Unsloth's temp 1.5 / min_p removed)
 
 ## Results
 | Model | Valid JSON | Right answer | Real evidence | Exact evidence |
@@ -63,6 +63,13 @@ No real patient data is used anywhere in this project.
 | Qwen2.5-7B-Instruct, untuned (baseline) | 100.0% | 81.2% | 97.2% | 65.3% |
 | Qwen2.5-7B-Instruct, fine-tuned (QLoRA) | 100.0% | **89.6%** | **100.0%** | **98.6%** |
 | Llama 3.1 8B Instruct, untuned (baseline) | 100.0% | 82.6% | 97.2% | 37.5% |
+| Llama 3.1 8B Instruct, fine-tuned (QLoRA) | 100.0% | **90.3%** | **100.0%** | **97.9%** |
+
+**Qwen vs. Llama:** after the same training, they finish basically tied (Llama 130/144 right vs. Qwen 129/144).
+Training helped both by about the same amount (+8 points right answers). Llama fixed 14 / broke 3 / still wrong 11;
+its quoting jumped 37.5% → 97.9%. Both still miss the same kind of question: number boundaries ("inclusive" ages,
+BP/BMI cutoffs, MAP, pack-years). 9 questions stump both tuned models. Llama val quiz: 100 / 98.8 / 93.8.
+Llama run: Lambda 1x A6000, 120 packed steps (~9 examples each), 2 epochs in ~2 min; val loss lowest at step 80.
 
 Baseline mistakes (27/144) are mostly numbers and boundaries: "inclusive" ranges,
 age exactly 65, BP exactly 90, BMI/MAP/pack-year math, and 22 of the 27 are saying
@@ -74,9 +81,9 @@ What's left is mostly number reasoning: pack-year math, mean arterial pressure, 
 boundaries, G4P2022 notation, and maternal uncle vs. first-degree relative. Both "broke" cases are pack-year math.
 Val (97.5%) scored higher than test (89.6%) because the test pile holds the hand-written gold edge cases.
 
-Side by side, every test question: [`outputs/qwen/side_by_side.xlsx`](outputs/qwen/side_by_side.xlsx)
+Side by side, every test question: [`outputs/qwen/side_by_side.xlsx`](outputs/qwen/side_by_side.xlsx), [`outputs/llama/side_by_side.xlsx`](outputs/llama/side_by_side.xlsx)
 (Summary tab: scores + by category; Questions tab: plain vs. tuned right/wrong per question, filterable).
-Rebuild it with `python3 scripts/make_spreadsheet.py`.
+Rebuild with `python3 scripts/make_spreadsheet.py qwen` (or `llama`).
 
 Lambda setup note: after `pip install unsloth`, also run
 `pip install --upgrade "torchvision>=0.29.0" torchaudio "numpy>=2" pandas scipy scikit-learn pyarrow`, then restart the kernel.

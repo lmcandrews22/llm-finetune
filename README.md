@@ -23,8 +23,6 @@ All patient notes are fake. No real patient data is used anywhere in this projec
 
 Every question, plain vs. tuned, right or wrong: [`outputs/qwen/side_by_side.xlsx`](outputs/qwen/side_by_side.xlsx), [`outputs/llama/side_by_side.xlsx`](outputs/llama/side_by_side.xlsx)
 
-Full write-ups: [Qwen](https://claude.ai/artifact/SVJjUo6HaTRmVK9FrEHff3) · [Llama](https://claude.ai/artifact/PTmXAkqEdnUYvfxUq3ZDUV) · [Qwen vs. Llama](https://claude.ai/artifact/Sucm7BDPogqMir4H5y7XBd)
-
 ## The task
 
 The model reads one eligibility rule and one short patient note, decides if the patient meets the rule,

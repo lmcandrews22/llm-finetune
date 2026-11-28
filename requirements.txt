@@ -1,12 +1,6 @@
-# Local (laptop) tools: data building + Claude API labeling
-anthropic>=0.40
-python-dotenv>=1.0
-jsonschema>=4.0
+# Laptop (Mac) side: build data, run the exams, score, make spreadsheets.
+# Also needs the Ollama app (https://ollama.com) to run the models locally.
+openpyxl>=3.1   # scripts/make_spreadsheet.py
 
-# GPU-only (installed on the rented GPU / Colab, not your Mac):
-# unsloth
-# trl
-# transformers
-# datasets
-# peft
-# bitsandbytes
+# GPU side (installed inside the training notebook on Lambda/Colab, not on the Mac):
+# unsloth  (pulls in torch, transformers, trl, peft, bitsandbytes, datasets)

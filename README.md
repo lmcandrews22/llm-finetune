@@ -45,7 +45,7 @@ No real patient data is used anywhere in this project.
    Practice quiz on val: 98.8% JSON / 97.5% right / 80% exact evidence
 7. Evaluate ✅ same 144-question test, same Ollama settings (4-bit, temp 0)
 8. Export GGUF ✅ `outputs/qwen/qwen7b_tuned.Q4_K_M.gguf` (not in git), Ollama name `qwen-tuned`
-9. Write-up ✅ [full write-up](https://claude.ai/artifact/SVJjUo6HaTRmVK9FrEHff3)
+9. Write-up ✅ [Qwen write-up](https://claude.ai/artifact/SVJjUo6HaTRmVK9FrEHff3), [Llama write-up](https://claude.ai/artifact/PTmXAkqEdnUYvfxUq3ZDUV), [Qwen vs. Llama comparison](https://claude.ai/artifact/Sucm7BDPogqMir4H5y7XBd)
 
 ## Later (roadmap)
 - **Qwen vs. Llama ✅ done 2026-11-28 (results above):** train Llama 3.1 8B (Meta) on the same train split

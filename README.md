@@ -65,6 +65,10 @@ What's left is mostly number reasoning: pack-year math, mean arterial pressure, 
 boundaries, G4P2022 notation, and maternal uncle vs. first-degree relative. Both "broke" cases are pack-year math.
 Val (97.5%) scored higher than test (89.6%) because the test pile holds the hand-written gold edge cases.
 
+Side by side, every test question: [`outputs/side_by_side.xlsx`](outputs/side_by_side.xlsx)
+(Summary tab: scores + by category; Questions tab: plain vs. tuned right/wrong per question, filterable).
+Rebuild it with `python3 scripts/make_spreadsheet.py`.
+
 Lambda setup note: after `pip install unsloth`, also run
 `pip install --upgrade "torchvision>=0.29.0" torchaudio "numpy>=2" pandas scipy scikit-learn pyarrow`, then restart the kernel.
 

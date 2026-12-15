@@ -85,13 +85,13 @@ python3 scripts/run_exam.py llama3.1:8b outputs/llama/baseline_replies.jsonl
 python3 scripts/score.py outputs/llama/baseline_replies.jsonl outputs/llama/baseline.json
 
 # Fine-tuned: run notebooks/llama/train_llama.ipynb on a GPU, put the .gguf in outputs/llama/, then
-ollama create llama-tuned -f outputs/llama/Modelfile
-python3 scripts/run_exam.py llama-tuned outputs/llama/tuned_replies.jsonl
+ollama create clinical-llama-tuned -f outputs/llama/Modelfile
+python3 scripts/run_exam.py clinical-llama-tuned outputs/llama/tuned_replies.jsonl
 python3 scripts/score.py outputs/llama/tuned_replies.jsonl outputs/llama/tuned.json
 python3 scripts/make_spreadsheet.py llama
 ```
 
-Same for Qwen with `qwen2.5:7b-instruct` / `qwen-tuned` and `outputs/qwen/`.
+Same for Qwen with `qwen2.5:7b-instruct` / `clinical-qwen-tuned` and `outputs/qwen/`.
 On Lambda's preinstalled image, the notebook's install step also upgrades torchvision and NumPy; restart the kernel after it.
 
 ## Next steps
